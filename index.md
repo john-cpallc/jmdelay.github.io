@@ -1,7 +1,7 @@
 ---
 layout: single
 author_profile: false
-excerpt: "I help owners and financial leaders connect messy operational data to cash, margin, and capacity decisions — then build the smallest reliable system needed to act."
+excerpt: "I help owners who are drowning in ops busywork figure out which AI/workflow bets are worth making—then build the smallest version their team will actually run."
 ---
 
 <div class="brand-hero">
@@ -27,17 +27,17 @@ excerpt: "I help owners and financial leaders connect messy operational data to 
     <text class="cp-mark" x="308" y="96">Changepoint</text>
     <text class="cp-sub" x="309" y="116">ANALYTICS</text>
   </svg>
-  <p class="brand-tagline">Connect messy operational data to cash, margin, and capacity decisions.</p>
+  <p class="brand-tagline">Which AI and workflow bets are worth making—and which to skip</p>
 </div>
 
 <div class="home-intro">
   <img class="home-intro__photo" src="{{ '/assets/images/bio-photo.jpg' | relative_url }}" alt="John DeLay, founder of Changepoint Analytics" width="590" height="944">
   <div class="home-intro__copy">
     <p class="home-intro__name">I’m John DeLay.</p>
-    <p>I help owners and financial leaders find where money or capacity is leaking — then build the smallest reliable system your team can run. No software platform. No strategy deck. Not an AI consultancy or dashboard shop.</p>
+    <p>I help owners who are drowning in ops busywork figure out which AI/workflow bets are worth making—then build the smallest version their team will actually run. No software platform. No strategy deck. Not an AI consultancy or dashboard shop.</p>
     <p class="home-intro__actions">
-      <a class="btn btn--inverse" href="{{ '/leak-check/' | relative_url }}">Take the Margin Leak Check</a>
-      <a class="btn btn--primary" href="{{ '/audit/' | relative_url }}">Book a free Fit Call</a>
+      <a class="btn btn--inverse" href="{{ '/leak-check/' | relative_url }}">Take the Leak Check</a>
+      <a class="btn btn--primary" href="{{ '/audit/' | relative_url }}">Start with an Ops/AI Opportunity Audit</a>
     </p>
   </div>
 </div>
@@ -46,31 +46,31 @@ excerpt: "I help owners and financial leaders connect messy operational data to 
 
 <div class="pain-grid">
   <div class="pain-card">
-    <p>Margins are slipping and nobody can explain why — or where the money is going.</p>
+    <p>The team wants ChatGPT or automation for docs, email, tracking, or reporting—and leadership doesn’t trust it’ll pay off or stick.</p>
   </div>
   <div class="pain-card">
-    <p>You’re growing, but day-to-day control is getting messier, not clearer.</p>
+    <p>Half-built automations and tool sprawl with no ranked ROI.</p>
   </div>
   <div class="pain-card">
-    <p>Cash timing or collections feel opaque — activity and realization don’t line up.</p>
+    <p>Endless admin loops eating operator time that nobody has quantified.</p>
   </div>
   <div class="pain-card">
-    <p>Reports describe last month. They never say what to do next — and leadership argues about the numbers.</p>
+    <p>A DIY tool only one person understands—and it’s becoming fragile tribal knowledge.</p>
   </div>
   <div class="pain-card">
-    <p>A turnaround, ownership change, or cost-reduction effort needs operational clarity fast.</p>
+    <p>Pressure to “do something with AI” without a clear build / buy / skip filter.</p>
   </div>
 </div>
 
 <div class="outcome-row">
-  <div class="outcome-item"><strong>Protect margin</strong><span>you can already measure</span></div>
-  <div class="outcome-item"><strong>Act on capacity</strong><span>with evidence, not templates</span></div>
-  <div class="outcome-item"><strong>Stop arguing</strong><span>about the numbers</span></div>
+  <div class="outcome-item"><strong>Rank the bets</strong><span>before you fund them</span></div>
+  <div class="outcome-item"><strong>Build the smallest version</strong><span>the team will actually run</span></div>
+  <div class="outcome-item"><strong>Skip what won’t stick</strong><span>with a clean handoff</span></div>
 </div>
 
 <p class="home-intro__actions">
   <a class="btn btn--inverse" href="{{ '/leak-check/' | relative_url }}">Take the 3-minute Leak Check</a>
-  <a class="btn btn--primary" href="{{ '/audit/' | relative_url }}">Book a free Fit Call</a>
+  <a class="btn btn--primary" href="{{ '/audit/' | relative_url }}">Start with an Ops/AI Opportunity Audit</a>
 </p>
 
 ---
@@ -79,28 +79,25 @@ excerpt: "I help owners and financial leaders connect messy operational data to 
   <div class="proof-item"><strong>MSPH, Biostatistics</strong><span>University of Alabama at Birmingham</span></div>
   <div class="proof-item"><strong>Health tech + CMS</strong><span>Prior auth, Medicare quality, claims, EHR</span></div>
   <div class="proof-item"><strong>Regulated environments</strong><span>HIPAA, IRB, bank model validation</span></div>
-  <div class="proof-item"><strong>No data-team hire</strong><span>Scoped to a real cash, margin, or capacity decision</span></div>
+  <div class="proof-item"><strong>Fixed-scope handoff</strong><span>Judgment first, then the smallest useful build</span></div>
 </div>
 
 ---
 
 ## How we work
 
-1. **Margin Leak Check** *(optional, three minutes)* — A self-serve readout of where pressure is concentrated. No email, no calendar.
-2. **Free Fit Call** — A short look at the operating pressure, whether waste is findable, and whether the ROI path is real. Honest no-fit when it isn’t.
-3. **First scoped diagnostic** — Fixed-scope clarity on one decision, with findings and a clear next step.
-4. **Durable system when it earns it** — If the same decision repeats, we build a lightweight workflow or ongoing engine your team owns.
+1. **Leak Check** *(optional, three minutes)* — A self-serve readout of where pressure is concentrated. No email, no calendar.
+2. **Ops/AI Opportunity Audit** *(~$2.5–5k, ~2–3 weeks)* — Ranked workflow/automation bets, hours/cash logic, what not to trust, build vs buy vs skip, next step or no-fit.
+3. **Answer / System / Engine** — Only if the audit earns a follow-on: one-time clarity, a durable workflow, or a scoped ongoing system your team owns.
 
-We’re not a large agency and we’re not pitching a six-figure transformation. Most engagements start small and expand only if the first project delivers.
+We’re not a large agency and we’re not pitching a six-figure transformation. Most engagements start with the audit and expand only if the first project delivers.
 
 [See services](/services/){: .btn .btn--inverse}
 
 ---
 
-## Not sure yet? Start without a meeting.
+## Start with a concrete offer
 
-The Leak Check is eight questions. You get a plain-language readout — and you can book the Fit Call from there if it’s warranted.
+[Start with an Ops/AI Opportunity Audit](/audit/){: .btn .btn--primary .btn--large}
 
-[Take the Margin Leak Check](/leak-check/){: .btn .btn--inverse .btn--large}
-
-[Book a free Fit Call](/audit/){: .btn .btn--primary .btn--large}
+[Take the Leak Check](/leak-check/){: .btn .btn--inverse}

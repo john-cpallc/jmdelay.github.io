@@ -259,7 +259,7 @@
       lede =
         "From these answers, the operating picture looks relatively settled. If one specific decision is still expensive to get wrong, a narrow one-time clarity project can still be worth it. Otherwise, don’t hire this work.";
       auditNote =
-        "The Fit Call is free, and I will say no if there isn’t a believable ROI path. Only book it if you have one concrete question in mind.";
+        "The Ops/AI Opportunity Audit is a fixed-scope paid engagement, and I will say no if there isn’t a believable ROI path. Only book a kickoff if you have one concrete question in mind.";
     } else if (total <= 9) {
       eyebrow = "Leak pressure: concentrated";
       title = "There is a findable leak in a handful of places.";
@@ -267,7 +267,7 @@
       lede =
         "You don’t need a transformation. You need one decision settled in plain language — usually the hottest area below — with a next step your team can take.";
       auditNote =
-        "The 45-minute Fit Call is the right next step. We’ll confirm what’s knowable from data you already have, then scope a fixed-price first diagnostic or tell you it’s not a fit.";
+        "The Ops/AI Opportunity Audit is the right next step. We’ll rank the workflow/AI bets, confirm what’s knowable from data you already have, then propose a fixed next step—or tell you it’s not a fit.";
     } else if (recurrence >= 2 || delay >= 2) {
       eyebrow = "Leak pressure: compounding";
       title = "This question is costing you every month you wait.";
@@ -278,7 +278,7 @@
       lede =
         "The same cash, margin, or capacity argument is coming back. A one-off readout helps once; a lightweight system stops the relitigation. If delay is already hitting cash or a board conversation, ongoing monitoring may belong in scope.";
       auditNote =
-        "Book the Fit Call. We’ll diagnose pressure, findability, and ROI, then recommend a durable workflow, scoped ongoing support, or — if the ROI isn’t there — no engagement.";
+        "Start with the Ops/AI Opportunity Audit. We’ll diagnose pressure, findability, and ROI, then recommend a durable workflow, scoped ongoing support, or — if the ROI isn’t there — no engagement.";
     } else {
       eyebrow = "Leak pressure: elevated";
       title = "The leak is real, and it will keep showing up.";
@@ -286,7 +286,7 @@
       lede =
         "Start by settling the hottest area. If that same decision comes back next month, that’s the signal to build a system your team owns instead of re-buying the analysis.";
       auditNote =
-        "The Fit Call will pick the first paid step — usually a fixed-price diagnostic — and leave a durable system as an option only if the first project earns it.";
+        "The Ops/AI Opportunity Audit is the first paid step — ranked bets and a fixed next proposal — and leaves a durable system as an option only if that project earns it.";
     }
 
     if (hot.length === 0 && total > 4) {
@@ -349,7 +349,7 @@
     root.querySelector(".lc__shape").innerHTML =
       "<p><strong>" +
       interp.shape +
-      "</strong></p><p>This is a directional read from eight answers — not a diagnosis. The Fit Call is where we check it against your actual data.</p>";
+      "</strong></p><p>This is a directional read from eight answers — not a diagnosis. The Ops/AI Opportunity Audit is where we check it against your actual data.</p>";
     root.querySelector(".lc__audit-note").textContent = interp.auditNote;
 
     var areasEl = root.querySelector(".lc__areas");

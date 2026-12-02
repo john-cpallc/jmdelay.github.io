@@ -1,50 +1,55 @@
 ---
 permalink: /audit/
-title: "Operations Fit Call"
-excerpt: "A free 45-minute conversation to diagnose operating pressure, findability of waste, and ROI — then leave with an honest next step."
+title: "Ops/AI Opportunity Audit"
+excerpt: "A fixed-scope 2–3 week engagement ($2.5–5k) that ranks which AI/workflow bets are worth making, what not to trust, and what to build, buy, or skip."
 layout: single
 author_profile: true
 ---
 
-## Free 45-minute Operations Fit Call
+## Ops/AI Opportunity Audit
 
-This is the right conversation once you want a human read on fit. Not sure it’s worth 45 minutes yet? Take the [Margin Leak Check](/leak-check/) first — eight questions, about three minutes, no calendar.
+The best place to start. A **~2–3 week, $2.5–5k** fixed-scope engagement that answers one question: which AI and workflow bets are worth making—and which to skip.
 
-The Fit Call diagnoses three things:
+Not sure it’s worth a paid engagement yet? Take the [Leak Check](/leak-check/) first — eight questions, about three minutes, no calendar.
 
-1. **The pressure** — what decision you’re actually trying to make, and where cash, margin, or operating control is at risk
-2. **What’s knowable** — what evidence you already have, what’s missing, and whether waste can be located cleanly
-3. **Feasibility** — what it would realistically take to settle the question and what ROI looks like
+You leave with:
 
-You’ll leave with an honest recommendation: a first scoped diagnostic, a durable workflow, scoped ongoing support, or **no fit**. No commitment, no follow-up sales sequence.
+1. **Ranked bets** — 2–3 workflow/automation opportunities worth acting on
+2. **Hours/cash logic** — why each one pays off (or doesn’t), and what not to trust
+3. **Build vs buy vs skip** — the smallest version that will stick, or a clear pass
+4. **Next step or no-fit** — a fixed proposal if useful, or an honest stop
+
+Explicit end date. No ongoing ownership of your systems. No open-ended retainer.
 
 ---
 
-## Situations that usually fit
+## What this is for
 
-- Margins slipping with no shared explanation
-- Growth outrunning day-to-day control
-- Cash timing or collections that don’t reconcile cleanly with activity
-- Leadership arguing about the numbers that drive action
-- Turnaround, ownership change, or cost pressure that needs clarity fast
+Owners under pressure to automate or “use AI,” when leadership doesn’t trust the next tool will pay off or stick:
 
-If the ROI path isn’t believable, I’ll tell you that too. That filter saves both of us time.
+- Docs, email, tracking, or reporting eating operator time
+- ChatGPT / automation experiments that never became a team habit
+- DIY tools that only one person understands
+- Tool sprawl with no ranked ROI
+- A build request with no clear go / no-go filter
+
+If the ROI path isn’t believable, I’ll say so. That filter saves both of us time.
 
 ---
 
 ## What happens after
 
-If there’s a fit, you’ll get a scoped proposal with fixed cost and a clear outcome before any work starts. Details are on the [Services](/services/) page.
+If there’s a fit beyond the audit, you’ll get a scoped proposal with fixed cost and a clear outcome before any further work starts. Details are on the [Services](/services/) page.
 
 ---
 
-## Book your Fit Call
+## Book a short kickoff call
 
-Pick a time that works. Most conversations are remote; Birmingham-area operators can meet in person if that’s easier.
+Pick a time to confirm fit and schedule the paid audit. Work is remote.
 
 [Book a meeting](https://outlook.office.com/bookwithme/user/f0afe7d3ade94bf48e042504c3dba116@changepointdata.com/meetingtype/BIpV74_gKECrJtk9h7sSIg2?anonymous&ismsaljsauthenabled){: .btn .btn--primary .btn--large}
 
-[Take the Margin Leak Check](/leak-check/){: .btn .btn--inverse}
+[Take the Leak Check](/leak-check/){: .btn .btn--inverse}
 
 ---
 

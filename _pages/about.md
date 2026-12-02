@@ -1,16 +1,16 @@
 ---
 permalink: /about/
 title: "About"
-excerpt: "Changepoint Analytics helps owners and financial leaders turn messy operational data into cash, margin, and capacity decisions."
+excerpt: "I help owners drowning in ops busywork decide which AI/workflow bets are worth making—then build the smallest version their team will actually run."
 layout: single
 author_profile: true
 ---
 
-Changepoint Analytics is an operations intelligence practice. I help owners and financial leaders connect messy operational data to cash, margin, and capacity decisions — then build the smallest reliable system needed to act.
+Changepoint Analytics is a one-person practice. I help owners who are drowning in ops busywork figure out which AI/workflow bets are worth making—then build the smallest version their team will actually run.
 
 I'm John DeLay. I take on a limited number of clients at a time, scope work to specific outcomes, and hand off the logic so your team can run it. Based in Birmingham, AL; most work is remote. Healthcare and regulated environments are natural depth from my background — the practice is open to strong problems elsewhere.
 
-How engagements work is on the [Services](/services/) page. Ready to talk? [Book a Fit Call](/audit/).
+How engagements work is on the [Services](/services/) page. Ready to talk? [Start with an Ops/AI Opportunity Audit](/audit/).
 
 ---
 
@@ -20,7 +20,7 @@ How engagements work is on the [Services](/services/) page. Ready to talk? [Book
 
 **Background:** Health tech (AI/LLM systems, prior authorization), regional banking (risk model validation, SR 11-7), Medicare quality improvement (CMS programs, claims analytics, EHR data), published public health research.
 
-That depth stays under the hood. On the surface, the work is operational ROI — clearer cash, margin, and capacity decisions.
+That depth stays under the hood. On the surface, the work is judgment under uncertainty — which bets to fund, which to skip, and the smallest build that will stick.
 
 ---
 
@@ -30,6 +30,6 @@ Intentionally lean. Fixed-scope work, client-owned output, honest no-fit when th
 
 ---
 
-[Take the Margin Leak Check](/leak-check/){: .btn .btn--inverse}
+[Take the Leak Check](/leak-check/){: .btn .btn--inverse}
 
-[Start with a Free Fit Call](/audit/){: .btn .btn--primary .btn--large}
+[Start with an Ops/AI Opportunity Audit](/audit/){: .btn .btn--primary .btn--large}

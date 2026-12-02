@@ -1,28 +1,26 @@
 ---
 permalink: /services/
 title: "Services"
-excerpt: "Connect messy operational data to cash, margin, and capacity decisions — then build the smallest reliable system needed to act."
+excerpt: "Start with a fixed-scope Ops/AI Opportunity Audit. Then Answer, System, or Engine—so you know what you're buying and what you'll have when it's done."
 layout: single
 author_profile: true
 ---
 
-I help owners and financial leaders connect messy operational data to cash, margin, and capacity decisions — then build the smallest reliable system needed to act.
+I help owners who are drowning in ops busywork figure out which AI/workflow bets are worth making—then build the smallest version their team will actually run.
 
-No software platform. No strategy deck. Not an AI consultancy or dashboard shop. Operational ROI on the surface; analytics under the hood.
+No software platform. No strategy deck. Not an AI consultancy or dashboard shop. Judgment first; analytics under the hood.
 
 ---
 
 ## How we start
 
-**Free Fit Call** — A short, no-commitment conversation about the pressure you’re under, what’s knowable from data you already have, and whether the ROI path is real.
+**Ops/AI Opportunity Audit** — A **~2–3 week, $2.5–5k** fixed-scope engagement: ranked list of 2–3 workflow/automation bets, hours/cash logic, what not to trust, build vs buy vs skip, and a fixed next-step proposal—or a clean no-fit.
 
-**First scoped diagnostic** — When there’s a findable leak and a believable next move, the usual first paid step is a fixed-scope assessment: highest-value pressure, feasibility from existing data, plain-language findings, and a recommendation — focused follow-on, durable system, or honest “not a fit.”
+Explicit end date. No ongoing ownership of your systems.
 
-Typical first engagements land in a directional **~$3k–$5k** range, depending on decision complexity. You’ll get a fixed cost and outcome before any paid work starts.
+[Start with an Ops/AI Opportunity Audit](/audit/){: .btn .btn--primary}
 
-[Book a free Fit Call](/audit/){: .btn .btn--primary}
-
-Not ready for a meeting? Take the [Margin Leak Check](/leak-check/) first.
+Not ready yet? Take the [Leak Check](/leak-check/) first.
 
 ---
 
@@ -30,36 +28,36 @@ Not ready for a meeting? Take the [Margin Leak Check](/leak-check/) first.
 
 Most relationships stay simple:
 
-- **One-time clarity** — Settle one high-stakes question: where capacity is wasted, why cash is lagging, which locations or services underprice, which numbers leadership can trust.
-- **Durable workflow** — When the same decision repeats, build a lightweight tool or process your team owns — documentation and logic included, no black box.
-- **Scoped ongoing system** — When delay compounds monthly, add a defined refresh, review, and exception path — continuity without pseudo-employment.
+- **Answer** — Settle one high-stakes question with a plain-language recommendation (typically starts around ~$3k).
+- **System** — When the same decision repeats, build a lightweight tool or process your team owns — documentation and logic included, no black box (typically ~$5k–$25k).
+- **Engine** — When delay compounds monthly, add a defined refresh, review, and exception path — continuity without pseudo-employment (fixed monthly, anchored around ~$5k/mo).
 
-We expand only when the first project earns it.
+We expand only when the audit earns it.
 
 ---
 
 ## Good fit / not a fit
 
-**Good fit when** there’s an accountable buyer, a real operating or financial decision, enough economic surface area that improvement matters, and access to move in weeks — not months of theater.
+**Good fit when** there’s an accountable buyer, pressure to automate or adopt AI without a clear shortlist, enough economic surface area that improvement matters, and access to move in weeks — not months of theater.
 
 **Not a fit when** there’s only curiosity, vague success criteria, cosmetic reporting with no action path, or structural blockers that prevent scope, data access, or payment.
 
 Industry is open. Healthcare and regulated operators are natural terrain from experience; strong problems elsewhere are welcome when the buyer, economics, and handoff are clean.
 
-Messy data is normal. Cleaning and joining what you already have (Excel, EHR, practice management, CRM, accounting tools, and similar) is part of scoping — not a reason to wait.
+Messy data and messy workflows are normal. Cleaning and joining what you already have is part of scoping — not a reason to wait.
 
-Most work is remote. In-person helps when stakeholder alignment or process context needs it. You keep the logic and tools at close.
+Most work is remote. You keep the logic and tools at close.
 
 ---
 
 ## Examples of the decision pattern
 
-[Case studies](/blog/) show where margin leaks, trapped cash, or operational waste show up — and what an operator could do about it.
+[Case studies](/blog/) show how operating decisions get clearer — and what an operator could do about it.
 
 ---
 
 ## Start here
 
-[Take the Margin Leak Check](/leak-check/){: .btn .btn--inverse}
+[Start with an Ops/AI Opportunity Audit](/audit/){: .btn .btn--primary .btn--large}
 
-[Book a Fit Call](/audit/){: .btn .btn--primary .btn--large}
+[Take the Leak Check](/leak-check/){: .btn .btn--inverse}

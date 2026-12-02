@@ -1,7 +1,7 @@
 # Site Settings
 title: "Changepoint Analytics LLC"
 name: "Changepoint Analytics LLC"
-description: "I help owners and financial leaders connect messy operational data to cash, margin, and capacity decisions — then build the smallest reliable system needed to act."
+description: "I help owners who are drowning in ops busywork figure out which AI/workflow bets are worth making—then build the smallest version their team will actually run. Start with a fixed-scope Ops/AI Opportunity Audit."
 url: "https://changepointdata.com"
 baseurl: ""
 repository: "jmdelay/jmdelay.github.io"
@@ -20,7 +20,7 @@ plugins:
 author:
   name: "John DeLay"
   avatar: "/assets/images/bio-photo.jpg"
-  bio: "Operations intelligence partner — connect messy operational data to cash, margin, and capacity decisions, then build the smallest reliable system to act."
+  bio: "I help owners drowning in ops busywork decide which AI/workflow bets are worth making—then build the smallest version their team will actually run. Fixed-scope Ops/AI Opportunity Audits and Answer / System / Engine engagements."
   location: "Birmingham, AL"
   email: "john@changepointdata.com"
   links:

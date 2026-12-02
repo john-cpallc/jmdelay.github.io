@@ -9,6 +9,6 @@ toc: false
 
 A self-serve diagnostic for owners and financial leaders who suspect money or capacity is leaking but can’t pinpoint where. No email required. Messy data is normal.
 
-This is not a substitute for the [Fit Call](/audit/). It tells you whether that conversation is worth having.
+This is not a substitute for the [Ops/AI Opportunity Audit](/audit/). It tells you whether that engagement is worth considering.
 
 {% include leak-check.html %}
