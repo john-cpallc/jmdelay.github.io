@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f3efe6">
+  <title>City votes</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <p id="boot" class="boot">Loading cities…</p>
+
+  <section id="origin" class="screen" hidden>
+    <header class="top">
+      <h1>Where is family?</h1>
+      <p class="lede">Driving time is a filter. It does not change the score.</p>
+    </header>
+    <input id="origin-search" type="search" placeholder="Search cities" autocomplete="off" enterkeyhint="search">
+    <ul id="origin-list" class="origin-list"></ul>
+    <div class="dock">
+      <button id="origin-continue" type="button" class="primary">Start voting</button>
+    </div>
+  </section>
+
+  <section id="vote" class="screen" hidden>
+    <header class="bar">
+      <button id="vote-filters" type="button" class="text">Filters</button>
+      <p id="progress-label" class="progress-label"></p>
+      <button id="show-list" type="button" class="text">Top 5</button>
+    </header>
+    <div class="track" aria-hidden="true"><div id="progress-bar"></div></div>
+    <article id="card" class="card">
+      <p id="card-band" class="band"></p>
+      <h2 id="card-name"></h2>
+      <p id="card-prompt" class="prompt"></p>
+      <p id="card-facts" class="facts"></p>
+    </article>
+    <p id="card-empty" class="empty" hidden></p>
+    <div class="dock actions">
+      <button id="vote-up" type="button" class="go">I'd go</button>
+      <button id="vote-skip" type="button" class="skip">Skip</button>
+      <button id="vote-down" type="button" class="nope">I'd skip</button>
+    </div>
+  </section>
+
+  <section id="list" class="screen" hidden>
+    <header class="bar">
+      <button id="list-filters" type="button" class="text">Filters</button>
+      <h1 id="list-title">Your list</h1>
+      <button id="keep-voting" type="button" class="text">Keep voting</button>
+    </header>
+    <p id="list-note" class="lede"></p>
+    <ol id="rank-list" class="ranks"></ol>
+    <button id="list-mode" type="button" class="text">Whole list</button>
+  </section>
+
+  <section id="detail" class="screen" hidden>
+    <header class="bar">
+      <button id="detail-back" type="button" class="text">Back</button>
+      <h1 id="detail-name"></h1>
+      <span></span>
+    </header>
+    <p id="detail-facts" class="facts"></p>
+    <h2 class="sub">Strongest</h2>
+    <ul id="detail-strong" class="pillars"></ul>
+    <h2 class="sub">Weakest</h2>
+    <ul id="detail-weak" class="pillars"></ul>
+  </section>
+
+  <dialog id="filters">
+    <form method="dialog">
+      <h2>Filters</h2>
+      <label class="check"><input id="use-travel" type="checkbox" checked> Limit driving hours</label>
+      <label class="field">Max hours <input id="max-travel" type="number" min="3" max="20" step="0.5"></label>
+      <label class="check"><input id="use-rent" type="checkbox" checked> Limit rent</label>
+      <label class="field">Max rent ($/mo) <input id="max-rent" type="number" min="500" max="6000" step="50"></label>
+      <label class="check"><input id="use-pop" type="checkbox" checked> Minimum population</label>
+      <label class="field">Min population <input id="min-pop" type="number" min="0" max="10000000" step="50000"></label>
+      <div class="dialog-actions">
+        <button id="change-origin" type="button" class="text">Change family city</button>
+        <button id="start-over" type="button" class="text">Start over</button>
+        <button type="submit" class="primary">Done</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="score.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
