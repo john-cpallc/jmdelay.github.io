@@ -299,6 +299,13 @@ dialog h2 { margin: 0 0 12px; }
   margin: 4px 0;
 }
 
+.filter-def {
+  margin: -2px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.3;
+}
+
 #origin-search {
   width: 100%;
   min-height: 48px;

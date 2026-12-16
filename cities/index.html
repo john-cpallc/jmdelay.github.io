@@ -17,10 +17,13 @@
     </header>
     <div id="filter-fields" class="filters-panel">
       <label class="check"><input id="use-travel" type="checkbox" checked> Limit driving hours</label>
+      <p class="filter-def">Estimated drive from the family city. Farther places drop off.</p>
       <label class="field">Max hours <input id="max-travel" type="number" min="3" max="80" step="0.5"></label>
       <label class="check"><input id="use-rent" type="checkbox" checked> Limit rent</label>
+      <p class="filter-def">Typical monthly rent for the metro. Pricier places drop off.</p>
       <label class="field">Max rent ($/mo) <input id="max-rent" type="number" min="500" max="6000" step="50"></label>
       <label class="check"><input id="use-pop" type="checkbox" checked> Minimum population</label>
+      <p class="filter-def">People in the metro. Smaller places drop off.</p>
       <label class="field">Min population <input id="min-pop" type="number" min="0" max="10000000" step="50000"></label>
     </div>
     <input id="origin-search" type="search" placeholder="Search cities" autocomplete="off" enterkeyhint="search">
