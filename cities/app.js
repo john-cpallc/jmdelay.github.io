@@ -68,7 +68,30 @@ function filters() {
 }
 
 function ranking() {
-  return Score.scoreAndFilter(metros, state.votes, state.origin, filters(), bundle);
+  const capped = Score.scoreAndFilter(metros, state.votes, state.origin, filters(), bundle);
+  if (capped.filtered.length || !state.useTravel) {
+    return { ...capped, travelNote: "" };
+  }
+  const open = Score.scoreAndFilter(
+    metros,
+    state.votes,
+    state.origin,
+    { ...filters(), useTravel: false },
+    bundle
+  );
+  const nearest = open.filtered
+    .filter((metro) => Number.isFinite(metro.travelHours))
+    .sort((a, b) => a.travelHours - b.travelHours || a.name.localeCompare(b.name))
+    .slice(0, 12);
+  nearest.sort((a, b) => b.score - a.score || a.name.localeCompare(b.name));
+  nearest.forEach((metro, index) => {
+    metro.neighborRank = index + 1;
+  });
+  const hours = Number(state.maxTravel);
+  const travelNote = nearest.length
+    ? `Nothing is within ${hours} hours. Showing the ${nearest.length} nearest.`
+    : "";
+  return { filtered: nearest, weights: open.weights, travelNote };
 }
 
 function coverage() {
@@ -164,8 +187,15 @@ function renderOrigin(query) {
   document.querySelector("#origin-continue").disabled = !state.origin;
 }
 
+function showTravelNote(note) {
+  const node = document.querySelector("#travel-note");
+  node.hidden = !note;
+  node.textContent = note || "";
+}
+
 function renderVote() {
-  const { filtered } = ranking();
+  const { filtered, travelNote } = ranking();
+  showTravelNote(travelNote);
   let slate = currentSlate(filtered);
   let card = pickCard(slate);
   if (!card && skips.size) {
@@ -212,7 +242,7 @@ function topWeighted(weights) {
 }
 
 function renderList() {
-  const { filtered, weights } = ranking();
+  const { filtered, weights, travelNote } = ranking();
   const reveal = listMode !== "all";
   const shown = reveal ? filtered.slice(0, 5) : filtered;
   const status = coverage();
@@ -220,8 +250,9 @@ function renderList() {
   document.querySelector("#list-title").textContent = reveal ? "Top 5" : "Your list";
   const early = status.ready ? "" : "Early look. ";
   const categories = voted ? topWeighted(weights).join(" · ") : "Equal weight on every category.";
+  const reach = travelNote ? `${travelNote} ` : "";
   document.querySelector("#list-note").textContent = filtered.length
-    ? `${early}Arithmetic mean · ${categories}`
+    ? `${reach}${early}Arithmetic mean · ${categories}`
     : "No cities match these filters.";
   const toggle = document.querySelector("#list-mode");
   toggle.hidden = filtered.length <= 5;
@@ -274,8 +305,21 @@ function fillPillars(selector, rows) {
   }
 }
 
+function mountFilters(where) {
+  const fields = document.querySelector("#filter-fields");
+  if (where === "dialog") {
+    document.querySelector("#filters .dialog-actions").before(fields);
+    return;
+  }
+  document.querySelector("#origin-search").before(fields);
+}
+
 function render() {
-  if (view === "origin") renderOrigin(document.querySelector("#origin-search").value);
+  if (view === "origin") {
+    const fields = document.querySelector("#filter-fields");
+    if (!fields.contains(document.activeElement)) syncFilterForm();
+    renderOrigin(document.querySelector("#origin-search").value);
+  }
   if (view === "vote") renderVote();
   if (view === "list") renderList();
   if (view === "detail" && detailName) openDetail(detailName);
@@ -324,6 +368,7 @@ function readFilterForm() {
 }
 
 function openFilters() {
+  mountFilters("dialog");
   syncFilterForm();
   filtersOpen = true;
   document.querySelector("#filters").showModal();
@@ -333,8 +378,13 @@ document.querySelector("#origin-search").addEventListener("input", (event) => {
   renderOrigin(event.target.value);
 });
 
+document.querySelector("#filter-fields").addEventListener("change", () => {
+  readFilterForm();
+});
+
 document.querySelector("#origin-continue").addEventListener("click", () => {
   if (!state.origin) return;
+  readFilterForm();
   state.started = true;
   saveState();
   show(coverage().ready ? "list" : "vote");
@@ -398,6 +448,7 @@ document.querySelector("#filters").addEventListener("close", () => {
   if (!filtersOpen) return;
   filtersOpen = false;
   readFilterForm();
+  mountFilters("origin");
   render();
 });
 

@@ -286,6 +286,19 @@ dialog h2 { margin: 0 0 12px; }
   margin-top: 8px;
 }
 
+.filters-panel {
+  flex: 0 0 auto;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 4px 12px;
+}
+
+.filters-panel .field,
+.filters-panel .check {
+  margin: 4px 0;
+}
+
 #origin-search {
   width: 100%;
   min-height: 48px;
