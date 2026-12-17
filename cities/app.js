@@ -1,5 +1,6 @@
 const STORAGE_KEY = "cities.phone.v2";
 const SKIP_KEY = "cities.phone.skips";
+const EXPLORE_KEY = "cities.phone.explore";
 const BAND_LABEL = { top: "Top of the list", middle: "Middle of the list", bottom: "Bottom of the list" };
 
 const screens = {
@@ -16,6 +17,26 @@ let bandCursor = 0;
 let detailName = null;
 let listMode = "reveal";
 const skips = new Set(JSON.parse(sessionStorage.getItem(SKIP_KEY) || "[]"));
+
+function freshNonce() {
+  return Math.floor(Math.random() * 0x7ffffffe) + 1;
+}
+
+function loadNonce() {
+  const saved = Number(sessionStorage.getItem(EXPLORE_KEY));
+  if (Number.isInteger(saved) && saved > 0) return saved;
+  const nonce = freshNonce();
+  sessionStorage.setItem(EXPLORE_KEY, String(nonce));
+  return nonce;
+}
+
+let exploreNonce = loadNonce();
+let forceExplore = false;
+
+function bumpExplore() {
+  exploreNonce += 1;
+  sessionStorage.setItem(EXPLORE_KEY, String(exploreNonce));
+}
 
 const state = loadState();
 
@@ -142,6 +163,8 @@ function currentSlate(filtered) {
     perBand: 1,
     labels: bundle.labels,
     exclude: skips,
+    seed: exploreNonce,
+    explore: forceExplore,
   });
 }
 
@@ -201,7 +224,10 @@ function renderVote() {
   if (!card && skips.size) {
     skips.clear();
     saveSkips();
+    bumpExplore();
+    forceExplore = true;
     slate = currentSlate(filtered);
+    forceExplore = false;
     card = pickCard(slate);
   }
   const status = coverage();
@@ -332,6 +358,7 @@ function cast(name, value) {
   saveState();
   saveSkips();
   bandCursor = (bandCursor + 1) % Score.BANDS.length;
+  bumpExplore();
   if (value != null && coverage().ready && view === "vote") {
     listMode = "reveal";
     show("list");
@@ -345,6 +372,7 @@ function skip(name) {
   skips.add(name);
   saveSkips();
   bandCursor = (bandCursor + 1) % Score.BANDS.length;
+  bumpExplore();
   render();
 }
 
@@ -397,6 +425,9 @@ function startOver() {
   state.votes = {};
   skips.clear();
   bandCursor = 0;
+  forceExplore = false;
+  exploreNonce = freshNonce();
+  sessionStorage.setItem(EXPLORE_KEY, String(exploreNonce));
   localStorage.removeItem(STORAGE_KEY);
   sessionStorage.removeItem(SKIP_KEY);
   show("origin");

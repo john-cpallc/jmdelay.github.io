@@ -1,5 +1,7 @@
 /* Live ranking math for the phone site. Mirrors challenger/vote_weights.py.
-   The city score is a weighted arithmetic mean of the precomputed percentiles. */
+   The city score is a weighted arithmetic mean of the precomputed percentiles.
+   Every few cards, the slate swaps in a contrasting city so votes do not
+   settle on one kind of place. */
 (function (root, factory) {
   const api = factory();
   if (typeof module !== "undefined" && module.exports) module.exports = api;
@@ -254,9 +256,21 @@
     return dot / (na * nb);
   }
 
-  function slatePrompt(band, label, hasVotes) {
+  function slatePrompt(band, label, hasVotes, explored) {
     if (!hasVotes) {
+      if (explored) {
+        return "No votes yet. This city is here so the first votes are not all the same kind of place.";
+      }
       return `No votes yet. A yes or no starts the contrast, strongest on ${label}.`;
+    }
+    if (explored) {
+      if (band === "top") {
+        return "High on this list. Downvote if you would skip it. A different kind of place, so the list does not settle too early.";
+      }
+      if (band === "bottom") {
+        return "Low on this list. Upvote if you would visit. A different kind of place, so the list does not settle too early.";
+      }
+      return "Middle of this list. Vote only with a clear yes or no. A different kind of place, so the list does not settle too early.";
     }
     if (band === "top") {
       return `High on this list. Downvote if you would skip it. A vote moves ${label}, which these votes still tie.`;
@@ -267,12 +281,39 @@
     return `Middle of this list. Vote only with a clear yes or no. A vote moves ${label}, which these votes still tie.`;
   }
 
+  function spread(values) {
+    const mu = mean(values);
+    let peak = 0;
+    for (const value of values) peak = Math.max(peak, Math.abs(value - mu));
+    return peak;
+  }
+
+  function makeRng(seed) {
+    let state = Number(seed) >>> 0;
+    if (state === 0) state = 0x6d2b79f5;
+    return function () {
+      state |= 0;
+      state = (state + 0x6d2b79f5) | 0;
+      let t = Math.imul(state ^ (state >>> 15), 1 | state);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
   function suggestVoteSlate(ranked, votes, pillars, options) {
     const universe = options.universe || ranked;
     const perBand = options.perBand == null ? 1 : options.perBand;
     const labels = options.labels || {};
     const exclude = options.exclude || new Set();
     const ceiling = options.similarityCeiling == null ? 0.85 : options.similarityCeiling;
+    const exploreEvery = options.exploreEvery == null ? 3 : options.exploreEvery;
+    const seeded = options.seed != null && Number.isFinite(Number(options.seed));
+    const rng =
+      typeof options.random === "function" ? options.random : seeded ? makeRng(options.seed) : null;
+    const exploreNow =
+      !!rng &&
+      (options.explore === true ||
+        (exploreEvery > 0 && seeded && Math.abs(Math.trunc(Number(options.seed))) % exploreEvery === 0));
     if (!ranked.length || perBand <= 0) return [];
 
     const { upMean, downMean, nUp, nDown } = sideMeans(universe, votes, pillars);
@@ -310,28 +351,74 @@
       });
     });
 
+    const direction = pillars.map((pillar) => upMean[pillar] - downMean[pillar]);
+    const openDirection = spread(direction) > 1e-9;
     const picked = [];
     const chosen = [];
 
+    function exploreWeight(rec, greedy) {
+      const unlikePick = Math.max(1 - centeredCosine(rec.vector, greedy.vector), 0.05);
+      if (!openDirection) return unlikePick;
+      const unlikeVotes = Math.max(1 - centeredCosine(rec.vector, direction), 0.05);
+      return unlikePick * unlikeVotes;
+    }
+
+    function sampleWeighted(rows, weightOf) {
+      let total = 0;
+      const weights = rows.map((rec) => {
+        const weight = weightOf(rec);
+        total += weight;
+        return weight;
+      });
+      let draw = rng() * total;
+      for (let i = 0; i < rows.length; i += 1) {
+        draw -= weights[i];
+        if (draw <= 0) return rows[i];
+      }
+      return rows[rows.length - 1];
+    }
+
     function take(candidates, band) {
       const ordered = candidates.slice().sort((a, b) => b.leverage - a.leverage || a.pos - b.pos);
-      let taken = 0;
-      for (const strict of [true, false]) {
+      const takenNames = new Set();
+
+      function available(strict) {
+        const pool = [];
         for (const rec of ordered) {
-          if (chosen.some((row) => row.name === rec.name)) continue;
+          if (takenNames.has(rec.name) || chosen.some((row) => row.name === rec.name)) continue;
           if (strict && picked.some((prev) => centeredCosine(rec.vector, prev) >= ceiling)) continue;
-          const label = labels[rec.focusPillar] || rec.focusPillar.replace(/_/g, " ");
-          chosen.push({
-            name: rec.name,
-            band,
-            focusPillar: rec.focusPillar,
-            leverage: rec.leverage,
-            prompt: slatePrompt(band, label, hasVotes),
-          });
-          picked.push(rec.vector);
-          taken += 1;
-          if (taken >= perBand) return;
+          pool.push(rec);
         }
+        return pool;
+      }
+
+      function push(rec, explored) {
+        const label = labels[rec.focusPillar] || rec.focusPillar.replace(/_/g, " ");
+        chosen.push({
+          name: rec.name,
+          band,
+          focusPillar: rec.focusPillar,
+          leverage: rec.leverage,
+          explored,
+          prompt: slatePrompt(band, label, hasVotes, explored),
+        });
+        picked.push(rec.vector);
+        takenNames.add(rec.name);
+      }
+
+      let taken = 0;
+      while (taken < perBand) {
+        const strictPool = available(true);
+        const pool = strictPool.length ? strictPool : available(false);
+        if (!pool.length) return;
+        let rec = pool[0];
+        let explored = false;
+        if (taken === 0 && exploreNow && pool.length > 1) {
+          rec = sampleWeighted(pool.slice(1), (row) => exploreWeight(row, pool[0]));
+          explored = true;
+        }
+        push(rec, explored);
+        taken += 1;
       }
     }
 
