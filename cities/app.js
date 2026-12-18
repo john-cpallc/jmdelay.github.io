@@ -1,6 +1,7 @@
 const STORAGE_KEY = "cities.phone.v2";
 const SKIP_KEY = "cities.phone.skips";
 const EXPLORE_KEY = "cities.phone.explore";
+const SESSION_KEY = "cities.phone.session";
 const BAND_LABEL = { top: "Top of the list", middle: "Middle of the list", bottom: "Bottom of the list" };
 
 const screens = {
@@ -10,6 +11,7 @@ const screens = {
   detail: document.querySelector("#detail"),
 };
 
+const config = loadConfig();
 let bundle = null;
 let metros = [];
 let view = "origin";
@@ -17,6 +19,14 @@ let bandCursor = 0;
 let detailName = null;
 let listMode = "reveal";
 const skips = new Set(JSON.parse(sessionStorage.getItem(SKIP_KEY) || "[]"));
+
+function loadConfig() {
+  try {
+    return JSON.parse(document.getElementById("cities-config").textContent);
+  } catch (err) {
+    return {};
+  }
+}
 
 function freshNonce() {
   return Math.floor(Math.random() * 0x7ffffffe) + 1;
@@ -68,6 +78,66 @@ function saveState() {
 
 function saveSkips() {
   sessionStorage.setItem(SKIP_KEY, JSON.stringify([...skips]));
+}
+
+function sessionId() {
+  const saved = localStorage.getItem(SESSION_KEY) || "";
+  if (/^[0-9a-f-]{36}$/i.test(saved)) return saved;
+  const id = crypto.randomUUID();
+  localStorage.setItem(SESSION_KEY, id);
+  return id;
+}
+
+function rotateSession() {
+  localStorage.setItem(SESSION_KEY, crypto.randomUUID());
+}
+
+function logEvent(kind, extra) {
+  try {
+    logEventNow(kind, extra);
+  } catch (err) {
+    /* voting still works if the log cannot be built */
+  }
+}
+
+function logEventNow(kind, extra) {
+  const api = (config.api || "").replace(/\/$/, "");
+  if (!api || !bundle || !state.origin) return;
+  const ranked = ranking();
+  const status = coverage();
+  const body = {
+    sessionId: sessionId(),
+    clientTime: Date.now(),
+    kind,
+    origin: state.origin,
+    filters: filters(),
+    votes: state.votes,
+    skips: [...skips],
+    coverage: {
+      nUp: status.nUp,
+      nDown: status.nDown,
+      separated: status.separated,
+      pillarCount: status.pillarCount,
+      ready: status.ready,
+    },
+    top: ranked.filtered.slice(0, 5).map((metro) => ({
+      name: metro.name,
+      score: Number.isFinite(metro.score) ? Number(metro.score.toFixed(3)) : null,
+    })),
+    weights: Object.fromEntries(
+      bundle.pillars.map((pillar) => [
+        pillar,
+        Number((ranked.weights[pillar] || 0).toFixed(4)),
+      ])
+    ),
+    ...extra,
+  };
+  fetch(`${api}/vote`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+    keepalive: true,
+  }).catch(() => {});
 }
 
 function applyBundleDefaults() {
@@ -357,6 +427,7 @@ function cast(name, value) {
   skips.delete(name);
   saveState();
   saveSkips();
+  logEvent("vote", { city: name, value });
   bandCursor = (bandCursor + 1) % Score.BANDS.length;
   bumpExplore();
   if (value != null && coverage().ready && view === "vote") {
@@ -371,6 +442,7 @@ function cast(name, value) {
 function skip(name) {
   skips.add(name);
   saveSkips();
+  logEvent("skip", { city: name });
   bandCursor = (bandCursor + 1) % Score.BANDS.length;
   bumpExplore();
   render();
@@ -415,11 +487,14 @@ document.querySelector("#origin-continue").addEventListener("click", () => {
   readFilterForm();
   state.started = true;
   saveState();
+  logEvent("start");
   show(coverage().ready ? "list" : "vote");
   render();
 });
 
 function startOver() {
+  logEvent("reset");
+  rotateSession();
   state.started = false;
   state.origin = null;
   state.votes = {};
